@@ -1,1 +1,16 @@
-{ "checkedAt": null, "services": [], "outages": [] }
+{
+  "checkedAt": "2026-12-23T20:27:26.284Z",
+  "services": [
+    {
+      "id": "site",
+      "name": "Site",
+      "ok": true
+    },
+    {
+      "id": "uyelik",
+      "name": "Üyelik, notlar ve tartışmalar",
+      "ok": true
+    }
+  ],
+  "outages": []
+}
