@@ -1,0 +1,47 @@
+name: Denetim
+on:
+  schedule:
+    - cron: '17 1,13 * * *' # günde iki kez (Murtaza, 2026-12-23): Türkiye 04.17 ve 16.17; New York kışın 20.17 ve 08.17
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      deneme:
+        description: Deneme e-postası gönder
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+concurrency:
+  group: denetim
+  cancel-in-progress: false
+jobs:
+  denetle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.yayin.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: node --test denetle.test.mjs
+      - run: node denetle.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DENEME: ${{ inputs.deneme }}
+      - name: Sonucu kaydet
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add site/durum.json
+          git commit -m 'Denetim sonucu'
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+      - id: yayin
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

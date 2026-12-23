@@ -1,0 +1,48 @@
+@font-face {
+  font-family: 'Gentium Book Plus';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(yazi/GentiumBookPlus-400n-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Gentium Book Plus';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(yazi/GentiumBookPlus-400n-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Marcellus';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(yazi/Marcellus-400n-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Marcellus';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(yazi/Marcellus-400n-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #e9dcc0; color: #1e1a16; font: 1.15rem/1.6 'Gentium Book Plus', Georgia, serif; border-top: 14px solid #6b5636; }
+body[data-durum=acik] { border-color: #2f6142; }
+body[data-durum=kapali] { border-color: #9e2b25; }
+main { max-width: 44rem; margin: 0 auto; padding: clamp(28px, 7vw, 72px) 22px; }
+h1, h2, .ad { font-family: Marcellus, Georgia, serif; font-weight: 400; line-height: 1.2; }
+h1 { font-size: clamp(2.1rem, 7vw, 3.4rem); margin: 1.4rem 0 .4rem; }
+h2 { font-size: 1.4rem; margin: 2.6rem 0 .4rem; }
+.ad { font-size: 1.3rem; margin: 0; }
+a { color: #7d211c; }
+a:focus-visible { outline: 3px solid #7d211c; outline-offset: 4px; }
+ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid #8d7751; }
+li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; padding: .7rem 0; border-bottom: 1px solid #8d775180; }
+.iyi { color: #24502f; }
+.kotu { color: #8c221d; }
+.not { margin-top: 2.6rem; }
