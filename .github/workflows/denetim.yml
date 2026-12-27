@@ -28,7 +28,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: node --test denetle.test.mjs
-      - run: node denetle.mjs
+      - id: denetle
+        run: node denetle.mjs
+        continue-on-error: true # kayıt yine yayınlanır; iş en sonda başarısız sayılır
         env:
           GITHUB_TOKEN: ${{ github.token }}
           DENEME: ${{ inputs.deneme }}
@@ -37,11 +39,15 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add site/durum.json
-          git commit -m 'Denetim sonucu'
-          git pull --rebase origin main
-          git push origin HEAD:main
+          if git diff --cached --quiet; then echo 'Değişiklik yok'; else
+            git commit -m 'Denetim sonucu'
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: site
       - id: yayin
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - if: steps.denetle.outcome == 'failure'
+        run: echo 'Denetim ya da bildirim başarısız oldu (kayıt yayınlandı)'; exit 1
