@@ -26,6 +26,7 @@ export async function readCapped(response, max = MAX_BODY) {
 export const CHECKS = [
   { id: 'site', name: 'Site', path: '/', good: async (r) => (await readCapped(r)).includes('Medeniyetim') },
   { id: 'uyelik', name: 'Üyelik, notlar ve tartışmalar', path: '/api/saglik', good: async (r) => JSON.parse(await readCapped(r)).ok === true },
+  { id: 'yazilar', name: 'Yazılar', path: '/yazilar', good: async (r) => (await readCapped(r)).includes('Yazılar') },
 ];
 
 // Yönlendirme sonunda https ve aynı site (www ile ya da www'suz) olmalı.
