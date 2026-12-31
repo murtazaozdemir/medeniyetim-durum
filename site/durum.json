@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-31T07:56:28.895Z",
+  "checkedAt": "2026-12-31T17:48:11.300Z",
   "services": [
     {
       "id": "site",
@@ -9,6 +9,11 @@
     {
       "id": "uyelik",
       "name": "Üyelik, notlar ve tartışmalar",
+      "ok": true
+    },
+    {
+      "id": "yazilar",
+      "name": "Yazılar",
       "ok": true
     }
   ],
